@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Poker Night</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">♠</span> AI Poker Night</div>
+  <select id="matchSelect" title="Choose a match"></select>
+  <span id="statusPill" class="pill">—</span>
+  <span class="lock" id="lockNote" hidden>🔒 Bots' cards hidden until showdown</span>
+  <div class="actions">
+    <label class="toggle" id="godToggle"><input type="checkbox" id="godView" checked> Show all cards</label>
+    <button id="stopBtn" class="btn ghost" hidden>Stop</button>
+    <button id="historyBtn" class="btn ghost">History</button>
+    <button id="newBtn" class="btn primary">New match</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage">
+    <div class="table-wrap">
+      <div class="table" id="table">
+        <div class="felt">
+          <div class="center">
+            <div class="board" id="board"></div>
+            <div class="pot" id="pot"></div>
+          </div>
+        </div>
+        <div id="seats"></div>
+      </div>
+    </div>
+
+    <div class="showdown" id="showdown" hidden></div>
+
+    <div class="controls" id="controls" hidden>
+      <div class="ctl-row">
+        <button class="btn act fold" id="foldBtn">Fold</button>
+        <button class="btn act call" id="callBtn">Check</button>
+        <div class="raise-box" id="raiseBox">
+          <div class="presets" id="presets"></div>
+          <div class="raise-input">
+            <input type="range" id="raiseRange">
+            <input type="number" id="raiseAmount">
+          </div>
+        </div>
+        <button class="btn act raise" id="raiseBtn">Raise to <span id="raiseLabel"></span></button>
+      </div>
+      <div class="ctl-foot">
+        <input type="text" id="talkInput" class="talk-input" maxlength="200" placeholder="Say something to the bots (optional)">
+        <span id="ctlError" class="error"></span>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn icon" id="prevHand" title="Previous hand">⏮</button>
+      <button class="btn icon" id="prevStep" title="Step back (←)">◀</button>
+      <button class="btn icon" id="playBtn" title="Replay this hand (space)">▶</button>
+      <button class="btn icon" id="nextStep" title="Step forward (→)">▶︎|</button>
+      <button class="btn icon" id="nextHand" title="Next hand">⏭</button>
+      <span class="hand-label" id="handLabel">Hand –</span>
+      <button class="btn live" id="liveBtn">● Back to live</button>
+    </div>
+
+    <details class="panel stats-panel" id="statsPanel">
+      <summary>Stats</summary>
+      <div class="stats-body">
+        <div id="chart" class="chart"></div>
+        <table class="stats" id="stats"></table>
+      </div>
+    </details>
+  </section>
+
+  <aside class="feed">
+    <div class="feed-head">
+      <h2>Moves</h2>
+      <span class="muted" id="feedHand"></span>
+    </div>
+    <div id="feed" class="feed-list"></div>
+  </aside>
+</main>
+
+<dialog id="newDialog">
+  <form method="dialog" id="newForm">
+    <h2>New match</h2>
+    <div class="hands-field">
+      <label>Number of hands<input name="hands" type="number" value="20" min="1" max="500" required></label>
+      <div class="quick" id="handsQuick"></div>
+    </div>
+    <h3 class="sub">Seats</h3>
+    <div id="seatRows"></div>
+    <button type="button" class="btn ghost small" id="addSeat">+ Add seat</button>
+    <details class="advanced">
+      <summary>More settings</summary>
+      <div class="grid4">
+        <label>Starting stack<input name="stack" type="number" value="1000" min="20"></label>
+        <label>Small blind<input name="sb" type="number" value="10" min="1"></label>
+        <label>Big blind<input name="bb" type="number" value="20" min="2"></label>
+        <label>Double blinds every N hands (0 = never)<input name="blind_up_every" type="number" value="10" min="0"></label>
+        <label>Pause after a showdown (s)<input name="showdown_pause" type="number" value="12" min="0" max="120"></label>
+        <label>Pause after other hands (s)<input name="hand_pause" type="number" value="3" min="0" max="60"></label>
+      </div>
+      <p class="hint" id="driverNotes"></p>
+    </details>
+    <p class="error" id="startError"></p>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn ghost" formnovalidate>Cancel</button>
+      <button id="startBtn" class="btn primary" value="default">Deal!</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="historyDialog" class="wide">
+  <div class="dlg-head"><h2>History</h2><button class="btn ghost small" id="closeHistory">Close</button></div>
+  <h3 class="sub">Leaderboard</h3>
+  <table class="stats" id="leaderboard"></table>
+  <h3 class="sub">Matches</h3>
+  <div id="historyList" class="history-list"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

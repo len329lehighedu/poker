@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local game data (match logs include full prompts and replies)
+matches/
+stats/
+
+# Secrets and local settings
+.env
+.env.*
+.claude/*
+!.claude/launch.json
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
